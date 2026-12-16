@@ -1,0 +1,44 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | DadeKavan</title>
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+<body>
+
+<div class="container wide">
+    <div class="card">
+
+        <h1>My Profile</h1>
+        <p class="subtitle">Manage your personal information.</p>
+
+        {% if user.photo %}
+            <img src="{{ user.photo.url }}" class="avatar" alt="Profile photo">
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Changes</button>
+</form>
+
+<div class="actions">
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary">
+            Logout
+        </button>
+    </form>
+</div>
+   
+
+    </div>
+</div>
+
+</body>
+</html>
