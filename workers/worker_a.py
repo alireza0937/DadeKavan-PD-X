@@ -3,7 +3,10 @@ from redis_connection import redis_client, REDIS_CHANNEL
 from get_data import fetch_market_data
 
 def publish_data(data):
-    redis_client.publish(channel=REDIS_CHANNEL, message=json.dumps(data, ensure_ascii=False))  
+    try:
+        redis_client.publish(channel=REDIS_CHANNEL, message=json.dumps(data, ensure_ascii=False))
+    except:
+        print("Can not connect to redis!")
 
     
     

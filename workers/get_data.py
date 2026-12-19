@@ -1,20 +1,19 @@
 import requests
-import time
 from datetime import datetime, timezone
 
 TSETMC_URL = "https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch"
 
 TARGET_SYMBOLS = {
-    "وسپهر",
-    "شصدف",
-    "فسا",
-    "الكتروماد",
-    "چتر",
-    "فولاد",
-    "فملی",
-    "وبملت",
-    "شستا",
     "شپنا",
+    "فملي",
+    "وبملت",
+    "فولاد",
+    "شتران",
+    "كگل",
+    "تاپيكو",
+    "شستا",
+    "وتجارت",
+    "فارس",
 }
 
 def fetch_market_data():
@@ -35,7 +34,7 @@ def fetch_market_data():
 
         if symbol not in TARGET_SYMBOLS:
             continue
-
+        
         order_book = record.get("blDs", [])
 
         selected.append({
