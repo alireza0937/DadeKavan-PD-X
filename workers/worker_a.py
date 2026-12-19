@@ -1,26 +1,22 @@
 import json, time, requests
-from redis_connection import redis_client, REDIS_CHANNEL
+from redis_connection import connect_to_redis, REDIS_CHANNEL
 from get_data import fetch_market_data
-
-def publish_data(data):
-    try:
-        redis_client.publish(channel=REDIS_CHANNEL, message=json.dumps(data, ensure_ascii=False))
-    except:
-        print("Can not connect to redis!")
-
     
-    
+def publish_data(data, redis_conn):
+    redis_conn.publish(channel=REDIS_CHANNEL, message=json.dumps(data, ensure_ascii=False))
+
 def main():
+    conn = connect_to_redis()
     while True:
         start = time.monotonic()
-
+        
         try:
             market_data = fetch_market_data()
 
             print("Selected records:", len(market_data))
                 
             if market_data:
-                publish_data(market_data)
+                publish_data(market_data, conn)
 
         except requests.RequestException as error:
             print("API Error:", error)

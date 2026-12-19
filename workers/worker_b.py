@@ -1,10 +1,9 @@
-from redis_connection import redis_client, REDIS_CHANNEL
-from mysql_connection import mydb
-import json
+from redis_connection import connect_to_redis, REDIS_CHANNEL
+from mysql_connection import connect_to_db
 import json
 from datetime import datetime, timezone
 
-def save_data(data):
+def save_data(data, mydb):
     cursor = mydb.cursor()
 
     try:
@@ -39,20 +38,22 @@ def save_data(data):
 
 
 def sub_data():
-    pub = redis_client.pubsub()
+    conn = connect_to_redis()
+    mydb = connect_to_db()
+    pub = conn.pubsub()
     pub.subscribe(REDIS_CHANNEL)
-    print("Listening to channel:")
+    print(f"Listening to {REDIS_CHANNEL} channel:")
     for message in pub.listen():
         if message['type'] == "message":
             raw_data = message['data']
-        
-            data = json.loads(raw_data)
-            save_data(data)
-            print("DONE!")
+            try:
+                data = json.loads(raw_data)
+                save_data(data, mydb)
+            except:
+                print("Invalid data format!")
             
             
-while True:   
-    sub_data()
+sub_data()
     
     
 
