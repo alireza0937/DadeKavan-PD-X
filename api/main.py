@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session
 import base64
 from database import get_db, Base, engine
 from models import User, RTDS
+from pathlib import Path
+
 
 
 app = FastAPI()
@@ -35,19 +37,20 @@ def get_user_photo(
     userid: int,
     db: Session = Depends(get_db)
 ):
+    BASE_DIR = Path(__file__).resolve().parent.parent
     user = db.query(User).filter(User.id == userid).first()
     if not user:
         raise HTTPException(
             status_code=404,
             detail="User not found"
         )
-    
-    if not user.photo:
+    image_path = BASE_DIR / "app" / "media" / str(user.photo)
+    if  image_path.is_dir():
         raise HTTPException(
             status_code=404,
             detail="User photo not found"
         )
-    with open(f"app/media/{user.photo}", "rb") as img_file:
+    with open(image_path, "rb") as img_file:
         encoded_string = base64.b64encode(img_file.read())
         return encoded_string
     
