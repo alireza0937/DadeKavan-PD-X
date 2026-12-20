@@ -5,6 +5,11 @@ from django.shortcuts import render, redirect
 from .forms import UserProfileForm
 
 
+
+
+def index(request):
+    return render(request, "accounts/index.html")
+
 class UserLoginView(LoginView):
     template_name = 'accounts/login.html'
 
